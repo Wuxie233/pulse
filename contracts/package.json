@@ -1,0 +1,24 @@
+{
+  "name": "@pulse/contracts",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Pulse on-chain health report proof contract for Mantle.",
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "deploy:sepolia": "hardhat run scripts/deploy.ts --network mantleSepolia",
+    "deploy:mainnet": "hardhat run scripts/deploy.ts --network mantleMainnet",
+    "deploy:identity:sepolia": "hardhat run scripts/deployIdentity.ts --network mantleSepolia",
+    "deploy:identity:mainnet": "hardhat run scripts/deployIdentity.ts --network mantleMainnet",
+    "verify": "hardhat run scripts/verify.ts"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^6.1.0",
+    "dotenv": "^16.4.7",
+    "hardhat": "^2.26.3",
+    "typescript": "^5.7.2"
+  },
+  "dependencies": {
+    "@openzeppelin/contracts": "^5.0.2"
+  }
+}

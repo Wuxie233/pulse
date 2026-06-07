@@ -1,0 +1,228 @@
+@import "tailwindcss";
+
+/* Pulse design system — keep in sync with src/lib/design/tokens.ts */
+@theme {
+  /* Base */
+  --color-white: #ffffff;
+  --color-bone: #fafaf7;
+  --color-paper: #f4efe6;
+  --color-ink: #0a0a0a;
+  --color-char: #1a1a1a;
+  --color-slate: #6b6b6b;
+  --color-mist: #a8a8a8;
+  --color-hairline: #e8e5de;
+
+  /* Primary accent */
+  --color-ember: #ff5c28;
+  --color-ember-deep: #e04a1a;
+  --color-ember-soft: #ffe8dc;
+
+  /* Block palette (撞色) */
+  --color-cobalt: #1b3dff;
+  --color-cobalt-deep: #0a23bf;
+  --color-acid: #ffe600;
+  --color-forest: #0f5132;
+
+  /* Risk severity */
+  --color-verde: #16a34a;
+  --color-amber: #f59e0b;
+  --color-crimson: #dc2626;
+  --color-wine: #7f1d1d;
+
+  /* Fonts (wired in layout.tsx via next/font) */
+  --font-serif: var(--font-instrument-serif);
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-jetbrains-mono);
+
+  /* Radii */
+  --radius-card: 16px;
+  --radius-hero: 24px;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background: var(--color-white);
+  color: var(--color-ink);
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+.pulse-reveal-line,
+.pulse-copy-reveal,
+.pulse-scroll-reveal,
+.pulse-story-title,
+.pulse-step {
+  clip-path: inset(0 0 0 0);
+  will-change: clip-path, transform;
+}
+
+.pulse-marquee-track {
+  animation: pulse-marquee 28s linear infinite;
+}
+
+.pulse-typewriter-caret {
+  animation: pulse-caret-blink 0.9s steps(2, jump-none) infinite;
+}
+
+.pulse-breathing-dot,
+.pulse-breathing-line {
+  animation: pulse-breathing 1.6s ease-in-out infinite;
+}
+
+.pulse-loading-sweep {
+  animation: pulse-loading-sweep 1.2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  will-change: transform;
+}
+
+.pulse-loading-line {
+  animation: pulse-loading-line 0.62s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+::view-transition-old(root) {
+  animation: pulse-page-exit 360ms cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+
+::view-transition-new(root) {
+  animation: pulse-page-enter 420ms cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+
+@keyframes pulse-marquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes pulse-caret-blink {
+  0%,
+  42% {
+    opacity: 1;
+  }
+
+  43%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes pulse-breathing {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes pulse-loading-sweep {
+  0% {
+    transform: translateX(-120%);
+  }
+
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+@keyframes pulse-loading-line {
+  from {
+    clip-path: inset(100% 0 0 0);
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-page-exit {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(-18px);
+  }
+}
+
+@keyframes pulse-page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* All numeric data uses tabular figures */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Reduced motion: kill transforms, keep opacity only */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 200ms !important;
+    transition-property: opacity !important;
+    scroll-behavior: auto !important;
+  }
+
+  .pulse-reveal-line,
+  .pulse-copy-reveal,
+  .pulse-scroll-reveal,
+  .pulse-story-title,
+  .pulse-step {
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+    transform: none;
+  }
+
+  .pulse-marquee-track {
+    animation: none;
+    transform: none;
+  }
+
+  .pulse-typewriter-caret,
+  .pulse-breathing-dot,
+  .pulse-breathing-line,
+  .pulse-loading-sweep,
+  .pulse-loading-line {
+    animation: none;
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+    transform: none;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+
+  .pulse-cursor {
+    display: none;
+  }
+}
